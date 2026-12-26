@@ -72,6 +72,12 @@ func main() {
 }
 ```
 
+## Panics with gin v1.13.0 or later
+
+Since gin v1.13.0, `gin.Recovery()` adds the recovered panic to `c.Errors`. If you register it after `ginzap.Ginzap`, a request that panics is logged at `error` level with the panic text as the message. With earlier gin versions it is logged at the default level with the path as the message.
+
+`ginzap.RecoveryWithZap` is not affected.
+
 ## Skip logging
 
 When you want to skip logging for specific path,
